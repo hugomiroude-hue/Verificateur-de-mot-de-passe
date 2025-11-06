@@ -10,7 +10,7 @@ def analyse():
         diff += 1
     if any(c.isdigit() for c in mdp):
         diff += 1
-    if any(c in "!@#$%^&*()-_=+[{]}\\|;:'\",<.>/?`~" for c in mdp):
+    if any(not c.isalnum() for c in mdp):
         diff += 1
     if diff <= 2:
         print("votre mot de passe est faible")
@@ -18,6 +18,4 @@ def analyse():
         print("votre mot de passe est moyen")
     else:
         print("votre mot de passe est fort")
-    print("la complexité de votre mot de passe est de", diff)
 analyse()
-    
